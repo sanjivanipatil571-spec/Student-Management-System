@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="login.css">
+    <style>
+        /* Global Reset */
+        body, h1, p, form {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 60px; /* Adjust padding for header */
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh; /* Take 70% of the view height for the form */
+            margin-top: 30px;
+            width: 50%;
+            padding: 00px;
+        }
+
+        .left {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px; /* Limit max width for the login form */
+        }
+
+        .left h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .left input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .left button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .left button:hover {
+            background-color: #45a049;
+        }
+
+        #login-message {
+            color: green;
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #login-error-message {
+            color: red;
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                min-height: 60vh;
+            }
+            .left {
+                padding: 20px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to Student Information Management System</h1>
+        <nav>
+            <ul>
+                <li><a href="file:///C:/Users/CC1/Desktop/s/login.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="left">
+            <h1>Teacher Login</h1>
+            <form id="record-form">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="text" id="email" placeholder="Email" required>
+                <button type="submit">Login</button>
+                <input type="hidden" id="edit-index" value="-1">
+            </form>
+            <p id="login-message">Login Successful!</p>
+            <p id="login-error-message">Invalid login, please try again.</p>
+        </div>
+    </div>
+
+    <script>
+        // Define the valid credentials
+        const validName = "tonpe"; // Replace with the valid teacher name
+        const validEmail = "abc@gmail.com"; // Replace with the valid email
+
+        document.getElementById('record-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Get the values entered by the user
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+
+            // Get the message elements
+            const message = document.getElementById('login-message');
+            const errorMessage = document.getElementById('login-error-message');
+
+            // Check if the entered credentials match the valid ones
+            if (name === validName && email === validEmail) {
+                // Display the login success message
+                message.style.display = 'block';
+                errorMessage.style.display = 'none';
+
+                // Redirect to another page after a short delay (e.g., 2 seconds)
+                setTimeout(function() {
+                    window.location.href = 'Student.html'; // Change this to the URL of the page you want to redirect to
+                }, 2000); // 2 seconds delay
+            } else {
+                // Display the error message
+                errorMessage.style.display = 'block';
+                message.style.display = 'none';
+            }
+        });
+    </script>
+
+<div class="footer">
+    <p>&copy; 2025 <a href="https://collegedunia.com/college/14810-sb-patil-college-of-engineering-sbpcoe-indapur-pune" target="_blank">SBPOCE</a>. SB PATIL COLLAGE OF.ENGINEERING</p>
+</div>
+</body>
+</html>

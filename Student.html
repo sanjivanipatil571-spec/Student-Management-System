@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management System</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+    <div class="container">
+        <h1>Student Information Management System</h1>
+        <div class="input-container">
+            <input type="text" placeholder="Name" id="name">
+            <input type="text" placeholder="Rollno" id="rollno">
+            <input type="text" placeholder="Phoneno" id="phoneno">
+            <input type="email" placeholder="Email" id="email">
+            <input type="number" placeholder="Age" id="age">
+            <input type="text" placeholder="Monthlypresent" id="monthlypresent">
+            <input type="text" placeholder="Defaulter" id="defaulter">
+            <input type="text" placeholder="Degree" id="degree">
+        </div>
+
+        <button class="button" type="submit" id="submit" onclick="addStudent()">Add Student</button>
+
+        <input class="search" type="text" id="search" onkeyup="search()" placeholder="Search By Name,Rollno ">
+
+        <table class="table" id="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Rollno No</th>
+                    <th>Phone No</th>
+                    <th>Email</th>
+                    <th>Age</th>
+                    <th>Monthlypresent</th>
+                    <th>Defaulter</th>
+                    <th>Degree</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbody">
+            </tbody>
+        </table>
+    </div>
+
+    <script src="./script.js"></script>
+
+
+
+    <div class="footer">
+        <p>&copy; 2025 <a href="https://collegedunia.com/college/14810-sb-patil-college-of-engineering-sbpcoe-indapur-pune" target="_blank">SBPOCE</a>. SB PATIL COLLAGE OF.ENGINEERING</p>
+    </div>
+</body>
+</html>
